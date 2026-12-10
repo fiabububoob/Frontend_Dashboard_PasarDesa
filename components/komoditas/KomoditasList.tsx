@@ -5,9 +5,10 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Badge } from "@/components/ui/Badge";
 import { FotoProduk } from "@/components/ui/FotoProduk";
 import { useDetail } from "@/components/detail/DetailProvider";
+import { useDashboardData } from "@/components/providers/DashboardDataProvider";
 import { stagger } from "@/lib/motion";
 import { formatRupiah } from "@/lib/format";
-import { indukNama, inisialProduk, ketersediaanDari, LABEL_STATUS_TAMPILAN, labelBadge, statusTampilan, sumberDari, type StatusTampilan } from "@/lib/komoditas";
+import { idTerlaris, indukNama, inisialProduk, ketersediaanDari, LABEL_STATUS_TAMPILAN, statusTampilan, sumberDari, type StatusTampilan } from "@/lib/komoditas";
 import { BARIS_AKSI, WARNA_TILE } from "./tampilan";
 import { MenuAksiKomoditas } from "./MenuAksiKomoditas";
 import { Pencil } from "lucide-react";
@@ -20,12 +21,11 @@ export function StatusPill({ k }: { k: Komoditas }) {
   return <Badge tone={TONE_STATUS[s]}>{LABEL_STATUS_TAMPILAN[s]}</Badge>;
 }
 
-// Label tampilan produk (Panen Baru, Murni 100%, …) sebagai kapsul hijau kecil.
-export function LabelProduk({ k, penuh }: { k: Komoditas; penuh?: boolean }) {
-  const label = k.badge?.[0] ? labelBadge(k.badge[0]) : undefined;
-  if (!label) return null;
+// Label "Terlaris" (kapsul hijau kecil) untuk produk dengan penjualan tertinggi. Dihitung otomatis, bukan dipilih manual.
+export function LabelProduk({ terlaris, penuh }: { terlaris: boolean; penuh?: boolean }) {
+  if (!terlaris) return null;
   return (
-    <span className={`inline-block rounded-md border border-brand-200 bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700 ${penuh ? "w-full" : ""}`}>{label}</span>
+    <span className={`inline-block rounded-md border border-brand-200 bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700 ${penuh ? "w-full" : ""}`}>Terlaris</span>
   );
 }
 
@@ -53,7 +53,9 @@ interface Props {
 // Tampilan daftar (tabel) komoditas.
 export function KomoditasList({ data, terpilih, onPilih, onPilihSemua, emptyTitle = "Belum ada komoditas", emptyDescription = "Tambahkan hasil panen pertama agar bisa dipesan warga Sukorejo." }: Props) {
   const { open } = useDetail();
+  const { komoditas } = useDashboardData();
   if (data.length === 0) return <EmptyState icon={Inbox} title={emptyTitle} description={emptyDescription} />;
+  const terlaris = idTerlaris(komoditas);
   const semua = data.every((k) => terpilih.has(k.id));
 
   return (
@@ -89,7 +91,7 @@ export function KomoditasList({ data, terpilih, onPilih, onPilihSemua, emptyTitl
                   {k.nama}
                 </button>
                 <div className="mt-1">
-                  <LabelProduk k={k} />
+                  <LabelProduk terlaris={terlaris.has(k.id)} />
                 </div>
               </td>
               <td className="px-3 py-4 text-ink-900">

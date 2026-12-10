@@ -1,6 +1,3 @@
-// Label produk yang tampil di foto/kartu app pembeli. Daftar tetap (lib/data/badgeProduk.ts); satu produk boleh punya beberapa.
-export type BadgeProduk = "panen-baru" | "murni" | "segar-harian" | "favorit" | "sertifikasi-bumdes";
-
 export interface Spesifikasi {
   label: string;
   nilai: string;
@@ -55,7 +52,6 @@ export interface Komoditas {
   saranPenyimpanan?: string;
   /** Tanggal panen (YYYY-MM-DD, WIB). Bila ada, label waktu panen dihitung dari sini. */
   tanggalPanen?: string;
-  badge?: BadgeProduk[];
   stok: number;
   stokMaks: number;
   statusStok: "aman" | "menengah" | "kritis";
@@ -81,7 +77,7 @@ export interface Komoditas {
 // Data minimal untuk membuat komoditas baru (form tambah & impor CSV).
 // id, sku, status stok, dan keterangan panen dibuat oleh state komoditas.
 export type KomoditasBaru = Pick<Komoditas, "nama" | "gambar" | "kategori" | "asalBlok" | "harga" | "satuan" | "stok" | "stokMaks"> &
-  Partial<Pick<Komoditas, "sumber" | "ketersediaan" | "batasStokRendah" | "minBeli" | "maksBeli" | "keunggulan" | "garansiMutu" | "pengiriman" | "foto" | "tag" | "hargaKeterangan" | "tampil" | "hargaCoret" | "ukuran" | "deskripsi" | "spesifikasi" | "saranPenyimpanan" | "tanggalPanen" | "badge" | "musim">>;
+  Partial<Pick<Komoditas, "sumber" | "ketersediaan" | "batasStokRendah" | "minBeli" | "maksBeli" | "keunggulan" | "garansiMutu" | "pengiriman" | "foto" | "tag" | "hargaKeterangan" | "tampil" | "hargaCoret" | "ukuran" | "deskripsi" | "spesifikasi" | "saranPenyimpanan" | "tanggalPanen" | "musim">>;
 
 export type KomoditasUbah = Partial<
   Pick<
@@ -103,7 +99,6 @@ export type KomoditasUbah = Partial<
     | "spesifikasi"
     | "saranPenyimpanan"
     | "tanggalPanen"
-    | "badge"
     | "musim"
     | "sumber"
     | "ketersediaan"

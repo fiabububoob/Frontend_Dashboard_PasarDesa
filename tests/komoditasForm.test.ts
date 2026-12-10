@@ -21,7 +21,6 @@ describe("draftDari → dataDariDraft", () => {
     expect(data.harga).toBe(beras.harga);
     expect(data.hargaCoret).toBe(beras.hargaCoret);
     expect(data.spesifikasi).toEqual(beras.spesifikasi);
-    expect(data.badge).toEqual(beras.badge);
     expect(data.tanggalPanen).toBeUndefined(); // produk lama tanpa tanggal tetap tanpa tanggal
   });
 });

@@ -7,7 +7,6 @@ import { Chip } from "@/components/ui/Chip";
 import { fieldClass } from "@/components/ui/formStyles";
 import { FotoUploader } from "@/components/komoditas/FotoUploader";
 import { SpesifikasiEditor } from "@/components/komoditas/SpesifikasiEditor";
-import { BADGE_PRODUK } from "@/lib/data/badgeProduk";
 import { KATEGORI_INDUK } from "@/lib/data/kategori";
 import {
   LABEL_JENIS_SUMBER,
@@ -22,7 +21,6 @@ import {
 import { MAKS_DESKRIPSI, MAKS_SARAN_PENYIMPANAN } from "@/lib/constants";
 import { MAKS_KEUNGGULAN, type DraftKomoditas, type ErrorDraft, type UpdateDraft } from "@/lib/komoditasForm";
 import { IKON_BAWAAN, IKON_SUB_KATEGORI, indukDari, subDariInduk } from "@/lib/kategori";
-import type { BadgeProduk } from "@/types";
 
 interface LangkahProps {
   draft: DraftKomoditas;
@@ -49,10 +47,6 @@ export function LangkahInfoDasar({ draft, update }: LangkahProps) {
   function pilihSub(sub: string) {
     update(draft.ikonDipilihSendiri ? { kategori: sub } : { kategori: sub, gambar: IKON_SUB_KATEGORI[sub] ?? IKON_BAWAAN });
   }
-  const toggleBadge = (kode: BadgeProduk) => {
-    const berikut = draft.badge.includes(kode) ? draft.badge.filter((k) => k !== kode) : [...draft.badge, kode];
-    update({ badge: BADGE_PRODUK.map((b) => b.kode).filter((k) => berikut.includes(k)) });
-  };
 
   return (
     <div className="space-y-5">
@@ -91,17 +85,6 @@ export function LangkahInfoDasar({ draft, update }: LangkahProps) {
           {LABEL_JENIS_SUMBER.map((s) => (
             <Chip key={s} selected={draft.sumber === s} onClick={() => update({ sumber: s })}>
               {s}
-            </Chip>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="mb-1.5 text-sm font-semibold text-ink-900">Label tampilan (opsional)</p>
-        <div className="flex flex-wrap gap-2">
-          {BADGE_PRODUK.map((b) => (
-            <Chip key={b.kode} selected={draft.badge.includes(b.kode)} onClick={() => toggleBadge(b.kode)}>
-              {b.label}
             </Chip>
           ))}
         </div>

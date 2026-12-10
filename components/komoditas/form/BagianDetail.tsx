@@ -1,7 +1,6 @@
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
 import { fieldClass } from "@/components/ui/formStyles";
-import { BadgePicker } from "@/components/komoditas/BadgePicker";
 import { SpesifikasiEditor } from "@/components/komoditas/SpesifikasiEditor";
 import { MAKS_DESKRIPSI, MAKS_SARAN_PENYIMPANAN } from "@/lib/constants";
 import type { DraftKomoditas, UpdateDraft } from "@/lib/komoditasForm";
@@ -23,8 +22,6 @@ export function BagianDetail({ draft, update }: BagianDetailProps) {
           <Input id="kmd-tag" value={draft.tag} onChange={(e) => update({ tag: e.target.value })} placeholder="Mis. Organik, Halal" />
         </Field>
       </div>
-
-      <BadgePicker nilai={draft.badge} onChange={(badge) => update({ badge })} />
 
       <Field label="Deskripsi lengkap" htmlFor="kmd-deskripsi">
         <textarea
