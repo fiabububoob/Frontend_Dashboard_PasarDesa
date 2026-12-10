@@ -3,9 +3,10 @@
 import { Inbox } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { useDetail } from "@/components/detail/DetailProvider";
+import { useDashboardData } from "@/components/providers/DashboardDataProvider";
 import { stagger } from "@/lib/motion";
 import { formatRupiah } from "@/lib/format";
-import { indukNama, inisialProduk, statusTampilan, sumberDari } from "@/lib/komoditas";
+import { idTerlaris, indukNama, inisialProduk, statusTampilan, sumberDari } from "@/lib/komoditas";
 import { LabelProduk, StatusPill } from "./KomoditasList";
 import { MenuAksiKomoditas } from "./MenuAksiKomoditas";
 import { WARNA_TILE } from "./tampilan";
@@ -14,7 +15,10 @@ import type { Komoditas } from "@/types";
 // Tampilan kartu (grid) komoditas.
 export function KomoditasGrid({ data, emptyTitle = "Belum ada komoditas", emptyDescription = "Tambahkan hasil panen pertama agar bisa dipesan warga Sukorejo." }: { data: Komoditas[]; emptyTitle?: string; emptyDescription?: string }) {
   const { open } = useDetail();
+  const { komoditas } = useDashboardData();
   if (data.length === 0) return <EmptyState icon={Inbox} title={emptyTitle} description={emptyDescription} />;
+
+  const terlaris = idTerlaris(komoditas);
 
   return (
     <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -45,7 +49,7 @@ export function KomoditasGrid({ data, emptyTitle = "Belum ada komoditas", emptyD
                 {indukNama(k)} / {k.kategori}
               </p>
               <div className="min-h-[22px]">
-                <LabelProduk k={k} penuh />
+                <LabelProduk terlaris={terlaris.has(k.id)} penuh />
               </div>
               <p>
                 <span className="text-base font-bold text-rupiah">{formatRupiah(k.harga)}</span> <span className="text-xs text-ink-500">/ {k.satuan}{k.ukuran ? ` (${k.ukuran})` : ""}</span>

@@ -1,5 +1,4 @@
-import type { BadgeProduk, Komoditas, KomoditasBaru, KomoditasUbah, SumberKomoditas } from "@/types";
-import { BADGE_PRODUK } from "./data/badgeProduk";
+import type { Komoditas, KomoditasBaru, KomoditasUbah, SumberKomoditas } from "@/types";
 import { NAMA_BULAN } from "./data/komoditasOpsi";
 import { formatTanggal, isoTanggal } from "./format";
 import { indukDari } from "./kategori";
@@ -64,7 +63,7 @@ export function ubahKomoditas(k: Komoditas, data: KomoditasUbah): Komoditas {
 }
 
 // ---------------------------------------------------------------------------
-// Label waktu panen & badge
+// Label waktu panen & "Terlaris"
 // ---------------------------------------------------------------------------
 const MS_PER_HARI = 86_400_000;
 const BATAS_HARI_RELATIF = 14;
@@ -100,7 +99,15 @@ export function labelMusim(musim: Komoditas["musim"]): string {
   return `${NAMA_BULAN[musim.mulai - 1]} – ${NAMA_BULAN[musim.selesai - 1]}`;
 }
 
-export const labelBadge = (kode: BadgeProduk): string => BADGE_PRODUK.find((b) => b.kode === kode)?.label ?? kode;
+// Label "Terlaris" tidak disimpan di database: dihitung otomatis dari jumlah terjual, jadi
+// otomatis pindah ke produk lain kalau urutan penjualan berubah. Produk yang disembunyikan
+// tidak ikut dihitung, dan produk yang belum pernah terjual tidak pernah dapat label.
+// Bila beberapa produk sama-sama paling laku, semuanya dapat label.
+export function idTerlaris(daftar: Pick<Komoditas, "id" | "terjual" | "tampil">[]): Set<string> {
+  const kandidat = daftar.filter((k) => k.tampil && (k.terjual ?? 0) > 0);
+  const tertinggi = Math.max(0, ...kandidat.map((k) => k.terjual ?? 0));
+  return new Set(kandidat.filter((k) => (k.terjual ?? 0) === tertinggi).map((k) => k.id));
+}
 
 // ---------------------------------------------------------------------------
 // Tampilan daftar komoditas (tab status, kolom asal/ketersediaan)

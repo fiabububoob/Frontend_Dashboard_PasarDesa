@@ -1,13 +1,12 @@
 import { indukNama } from "./komoditas";
 import { hitungStatusStok } from "./stok";
-import type { BadgeProduk, Komoditas, MusimKomoditas, PengirimanKomoditas, Spesifikasi, SumberKomoditas } from "@/types";
+import type { Komoditas, MusimKomoditas, PengirimanKomoditas, Spesifikasi, SumberKomoditas } from "@/types";
 
 // Baris produk dari Express API (GET /api/products). Kolom `detail` (JSON) menampung isian kaya dashboard.
 export interface DetailKomoditasApi {
   /** Kategori utama (mis. "Hasil Tani"); dipakai aplikasi mobile untuk filter kategori. */
   kategoriInduk?: string;
   gambar?: string;
-  badge?: BadgeProduk[];
   spesifikasi?: Spesifikasi[];
   saranPenyimpanan?: string;
   tanggalPanen?: string;
@@ -80,7 +79,6 @@ export function komoditasDariApi(b: BarisKomoditasApi): Komoditas {
     spesifikasi: d.spesifikasi,
     saranPenyimpanan: d.saranPenyimpanan,
     tanggalPanen: d.tanggalPanen,
-    badge: d.badge,
     stok,
     stokMaks,
     statusStok: hitungStatusStok(stok, stokMaks, batas),
@@ -107,7 +105,6 @@ export function isianKeApi(k: Omit<Komoditas, "id" | "statusStok"> & { id?: stri
   const detail: DetailKomoditasApi = {
     kategoriInduk: indukNama(k),
     gambar: k.gambar,
-    badge: k.badge,
     spesifikasi: k.spesifikasi,
     saranPenyimpanan: k.saranPenyimpanan,
     tanggalPanen: k.tanggalPanen,

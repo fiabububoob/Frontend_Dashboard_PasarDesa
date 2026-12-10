@@ -12,7 +12,7 @@ import { cariKomoditasByNama } from "@/lib/stok";
 import { formatRupiah } from "@/lib/format";
 import { useDetail } from "./DetailProvider";
 import { useSekarang } from "@/lib/hooks/useSekarang";
-import { labelBadge, waktuPanenLabel } from "@/lib/komoditas";
+import { idTerlaris, waktuPanenLabel } from "@/lib/komoditas";
 
 export function KomoditasContent({ id }: { id: string }) {
   const { komoditas, pesanan } = useDashboardData();
@@ -38,11 +38,7 @@ export function KomoditasContent({ id }: { id: string }) {
             {k.kategori} →
           </button>
           <div className="flex flex-wrap gap-1.5">
-            {k.badge?.map((kode) => (
-              <Badge key={kode} tone="success">
-                {labelBadge(kode)}
-              </Badge>
-            ))}
+            {idTerlaris(komoditas).has(k.id) && <Badge tone="success">Terlaris</Badge>}
             {k.tag && <Badge tone="info">{k.tag}</Badge>}
             <Badge tone={k.tampil ? "success" : "neutral"}>{k.tampil ? "Tampil di aplikasi" : "Disembunyikan"}</Badge>
           </div>

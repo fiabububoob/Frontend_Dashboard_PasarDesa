@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KOMODITAS_LIST } from "@/lib/data/komoditas";
-import { buatKomoditas, buatSkuBaru, kodeSku, tambahStokKomoditas, ubahKomoditas, dalamMusim, labelMusim } from "@/lib/komoditas";
+import { buatKomoditas, buatSkuBaru, idTerlaris, kodeSku, tambahStokKomoditas, ubahKomoditas, dalamMusim, labelMusim } from "@/lib/komoditas";
 import type { KomoditasBaru } from "@/types";
 
 const BARU: KomoditasBaru = { nama: "Kacang Tanah Kupas", gambar: "🥜", kategori: "Dapur & Rumah", asalBlok: "Blok A", harga: 28000, satuan: "kg", stok: 20, stokMaks: 40 };
@@ -86,5 +86,25 @@ describe("dalamMusim", () => {
   });
   it("label musim memakai nama bulan", () => {
     expect(labelMusim({ mulai: 5, selesai: 8 })).toBe("Mei – Agustus");
+  });
+});
+
+describe("idTerlaris", () => {
+  const k = (id: string, terjual: number | undefined, tampil = true) => ({ id, terjual, tampil });
+
+  it("hanya produk dengan terjual tertinggi yang dapat label", () => {
+    expect([...idTerlaris([k("a", 10), k("b", 25), k("c", 3)])]).toEqual(["b"]);
+  });
+
+  it("imbang → semuanya dapat label", () => {
+    expect([...idTerlaris([k("a", 25), k("b", 25), k("c", 3)])].sort()).toEqual(["a", "b"]);
+  });
+
+  it("belum ada penjualan → tidak ada label", () => {
+    expect(idTerlaris([k("a", 0), k("b", undefined)]).size).toBe(0);
+  });
+
+  it("produk disembunyikan tidak dihitung", () => {
+    expect([...idTerlaris([k("a", 99, false), k("b", 5)])]).toEqual(["b"]);
   });
 });

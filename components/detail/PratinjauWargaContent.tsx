@@ -11,7 +11,7 @@ import { indukDari } from "@/lib/kategori";
 import { jadwalHariIni, kategoriDitutup, pesanTutup } from "@/lib/pengaturan";
 import { AMBANG_KRITIS } from "@/lib/stok";
 import type { PengaturanLapak } from "@/types";
-import { dalamMusim, labelBadge, labelMusim } from "@/lib/komoditas";
+import { dalamMusim, idTerlaris, labelMusim } from "@/lib/komoditas";
 
 // Tampilan lapak seperti yang dilihat warga di aplikasi PasarDesa. Memakai
 // draft yang dikirim dari form (bila ada) supaya perubahan yang belum
@@ -24,6 +24,7 @@ export function PratinjauWargaContent({ data }: { data?: PengaturanLapak }) {
   const hari = sekarang ? jadwalHariIni(p.jadwal, sekarang) : undefined;
 
   const katalog = komoditas.filter((k) => k.tampil);
+  const terlaris = idTerlaris(katalog);
   const kategori = Array.from(new Set(katalog.map((k) => k.kategori)));
   const tutup = status ? !status.buka : false;
   const kategoriTutup = (status?.kategoriTutup ?? []).map((id) => KATEGORI_INDUK.find((k) => k.id === id)?.nama ?? id);
@@ -105,9 +106,7 @@ export function PratinjauWargaContent({ data }: { data?: PengaturanLapak }) {
                             <FotoProduk nama={k.nama} foto={k.foto?.[0]} ikon={k.gambar} className="h-9 w-9 text-lg" />
                             <span className="min-w-0">
                               <span className="block truncate text-xs font-medium text-ink-900">{k.nama}</span>
-                              {k.badge && k.badge.length > 0 && (
-                                <span className="block truncate text-[10px] font-semibold uppercase text-brand-600">{k.badge.map(labelBadge).join(" · ")}</span>
-                              )}
+                              {terlaris.has(k.id) && <span className="block truncate text-[10px] font-semibold uppercase text-brand-600">Terlaris</span>}
                               <span className="block text-[11px] text-ink-400">
                                 per {k.satuan}
                                 {k.ukuran ? ` · ${k.ukuran}` : ""}

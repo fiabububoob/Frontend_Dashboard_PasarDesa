@@ -1,4 +1,4 @@
-import type { BadgeProduk, Komoditas, KomoditasBaru, Spesifikasi, SumberKomoditas } from "@/types";
+import type { Komoditas, KomoditasBaru, Spesifikasi, SumberKomoditas } from "@/types";
 import { BATAS_KLAIM_LABEL } from "./constants";
 import { isoTanggal } from "./format";
 import { sumberDari } from "./komoditas";
@@ -24,7 +24,6 @@ export interface DraftKomoditas {
   deskripsi: string;
   saranPenyimpanan: string;
   spesifikasi: Spesifikasi[];
-  badge: BadgeProduk[];
   tanggalPanen: string;
   sumber: SumberKomoditas;
   ketersediaan: string;
@@ -77,7 +76,6 @@ export function draftKosong(sekarang: Date): DraftKomoditas {
     deskripsi: "",
     saranPenyimpanan: "",
     spesifikasi: [],
-    badge: [],
     tanggalPanen: isoTanggal(sekarang),
     sumber: "Petani",
     ketersediaan: "Siap kirim",
@@ -119,7 +117,6 @@ export function draftDari(k: Komoditas): DraftKomoditas {
     deskripsi: k.deskripsi ?? "",
     saranPenyimpanan: k.saranPenyimpanan ?? "",
     spesifikasi: k.spesifikasi ?? [],
-    badge: k.badge ?? [],
     tanggalPanen: k.tanggalPanen ?? "", // produk lama tanpa tanggal tetap memakai teks waktu panen lamanya
     sumber: sumberDari(k),
     ketersediaan: k.ketersediaan ?? "Siap kirim",
@@ -176,7 +173,6 @@ export function dataDariDraft(d: DraftKomoditas): KomoditasBaru {
     deskripsi: teksAtauKosong(d.deskripsi),
     saranPenyimpanan: teksAtauKosong(d.saranPenyimpanan),
     spesifikasi: d.spesifikasi.map((s) => ({ label: s.label.trim(), nilai: s.nilai.trim() })).filter((s) => s.label && s.nilai),
-    badge: d.badge,
     tanggalPanen: d.tanggalPanen || undefined,
     sumber: d.sumber,
     ketersediaan: teksAtauKosong(d.ketersediaan),
