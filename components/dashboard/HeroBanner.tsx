@@ -25,7 +25,7 @@ export function HeroBanner() {
           {teksStatus}
           {waktu && <span className="text-ink-400">· {waktu}</span>}
         </p>
-        <h2 className="font-display text-xl font-semibold tracking-tight text-ink-900 sm:text-2xl">Selamat datang, {pengaturan.namaLapak}!</h2>
+        <h2 className="font-display text-xl font-semibold tracking-tight text-ink-900 sm:text-2xl">Sugeng rawuh!</h2>
         <p className="mt-1 text-sm text-ink-500">Ringkasan aktivitas lapak dan panen hari ini.</p>
       </div>
       <Button variant="secondary" onClick={() => open({ type: "rekap" })}>

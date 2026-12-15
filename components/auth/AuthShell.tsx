@@ -15,6 +15,8 @@ interface AuthShellProps {
   badge?: ReactNode;
   /** Ikon besar di tengah panel kiri. */
   icon: LucideIcon;
+  /** Gambar logo (opsional); bila ada, menggantikan ikon di tengah panel. */
+  logoSrc?: string;
   /** "star" → bintang kecil (merek), "alert" → tanda seru (keamanan), "none" → polos. */
   iconAccent?: "star" | "alert" | "none";
   /** Judul di bawah ikon. Untuk login/registrasi berupa wordmark PasarDesa. */
@@ -22,7 +24,7 @@ interface AuthShellProps {
   /** Pil kecil di bawah judul (opsional). */
   pill?: ReactNode;
   /** Keterangan panel kiri. */
-  description: string;
+  description?: string;
   /** Teks footer panel kiri. */
   footer: ReactNode;
   /** Pil status di pojok kanan atas area form, mis. "Sistem Online" (opsional). */
@@ -31,7 +33,7 @@ interface AuthShellProps {
   children: ReactNode;
 }
 
-export function AuthShell({ backHref, badge, icon: Icon, iconAccent = "none", heading, pill, description, footer, statusPill, children }: AuthShellProps) {
+export function AuthShell({ backHref, badge, icon: Icon, iconAccent = "none", logoSrc, heading, pill, description, footer, statusPill, children }: AuthShellProps) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-surface-muted p-4">
       <div className="grid w-full max-w-[1040px] overflow-hidden rounded-2xl bg-surface shadow-card md:h-[760px] md:grid-cols-[5fr_8fr] md:grid-rows-1">
@@ -59,22 +61,27 @@ export function AuthShell({ backHref, badge, icon: Icon, iconAccent = "none", he
           )}
 
           <div className="relative my-auto flex flex-col items-center py-6 text-center">
-            <div className="relative">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/10">
-                <Icon className="h-9 w-9 text-white" />
+            {logoSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logoSrc} alt="Logo PasarDesa" className="h-24 w-24 object-contain" />
+            ) : (
+              <div className="relative">
+                <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/10">
+                  <Icon className="h-9 w-9 text-white" />
+                </div>
+                {iconAccent === "star" && (
+                  <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-warn-400 text-xs text-white">★</span>
+                )}
+                {iconAccent === "alert" && (
+                  <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-warn-400 text-sm font-bold text-white">
+                    !
+                  </span>
+                )}
               </div>
-              {iconAccent === "star" && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-warn-400 text-xs text-white">★</span>
-              )}
-              {iconAccent === "alert" && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-warn-400 text-sm font-bold text-white">
-                  !
-                </span>
-              )}
-            </div>
+            )}
             <div className="mt-5">{heading}</div>
             {pill && <div className="mt-4">{pill}</div>}
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/85">{description}</p>
+            {description && <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/85">{description}</p>}
           </div>
 
           <div className="relative flex items-center justify-center gap-2 border-t border-white/15 pt-5 text-xs text-white/80">{footer}</div>
