@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
-import { Sprout, Headset, Megaphone } from "lucide-react";
+import { Headset, Megaphone } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/nav-items";
 import { WARTA_LIST } from "@/lib/data/ringkasan";
 import { useDetail } from "@/components/detail/DetailProvider";
@@ -42,9 +42,8 @@ export function Sidebar() {
   return (
     <aside className="hidden w-[230px] shrink-0 flex-col border-r border-line bg-surface px-3.5 pb-5 pt-5 lg:flex">
       <div className="flex items-center gap-2.5 px-1.5 pb-7">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
-          <Sprout className="h-5 w-5" />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="Logo PasarDesa" className="h-11 w-11 shrink-0 object-contain" />
         <div>
           <p className="font-display text-base font-semibold leading-tight text-ink-900">PasarDesa</p>
           <p className="text-xs leading-tight text-ink-500">Portal Sukorejo</p>

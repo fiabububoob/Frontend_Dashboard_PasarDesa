@@ -12,14 +12,13 @@ export default function LoginPage() {
       backHref="/"
       badge={<ShieldBadge />}
       icon={LayoutGrid}
-      iconAccent="star"
+      logoSrc="/logo-putih.png"
       heading={<Wordmark />}
       pill={
         <BrandPill>
           <KeyRound className="h-3 w-3" aria-hidden /> Panel Administrator BUMDes
         </BrandPill>
       }
-      description="Selamat datang kembali. Silakan masuk untuk mengelola transaksi, verifikasi UMKM, dan kas BUMDes Sukorejo."
       footer={
         <>
           <Lock className="h-3.5 w-3.5" /> Sistem Autentikasi Pengelola Terproteksi
